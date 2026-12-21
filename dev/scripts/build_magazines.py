@@ -705,6 +705,20 @@ def is_servant(s):
     return looks_like_name(bare) and len([w for w in re.split(r'[.\s]+', bare) if w]) >= 2
 
 
+# "Words at a Burial", "Three words given in a meeting for ministry" - a
+# meeting line with no place on it
+MEETING_LINE_RE = re.compile(r'^(?:(?:a|an|one|two|three|four|five|some|a\s+few)\s+)?'
+                             r'(?:words?|address(?:es)?|readings?|ministry|preaching|lecture|remarks|notes)\b'
+                             r'[^.!?\d]{0,60}$', re.I)
+
+
+def is_footer_servant(s):
+    """A name line in the footer - not a heading in capitals, not "Burial of John Munro"."""
+    return len(s) <= 40 and ',' not in s and not s.isupper() and not ATTRIB_RE.match(s) \
+        and not re.match(r'(?i)(?:burial|funeral|marriage|wedding|preaching|meeting|conference)\b', s) \
+        and not MEETING_LINE_RE.match(s) and is_servant(s)
+
+
 def split_lines(texts):
     out = []
     for t in texts:
@@ -817,16 +831,33 @@ def build_article(title, blks):
             set_location(art, m.group('loc'))
         else:
             art['date'] = dl.rstrip('.')
-            if before and len(before[-1]) <= 70 and not re.search(r'[!?”"]$', before[-1]) \
+            if len(before) >= 2 and is_footer_servant(before[-1]) and \
+                    (MEETING_LINE_RE.match(before[-2]) or LOC_ONLY_RE.match(before[-2])):
+                # "Address at London" / "J.Laurie" / "15 March 2014"
+                art['servant'] = before.pop()
+                set_location(art, before.pop())
+            elif before and len(before[-1]) <= 70 and not re.search(r'[!?”"]$', before[-1]) \
                     and not before[-1].startswith('(') \
                     and not re.search(r'(?i)name.?s sake|amen', before[-1]):
                 set_location(art, before.pop())
-        lines += before
         if after:
             if not ATTRIB_RE.match(after[0]) and is_servant(after[0]):
                 art['servant'] = after.pop(0)
             if after:
                 art['footer'] = after
+        if 'servant' not in art:
+            # the servant may come first, above the meeting and the place:
+            #     John Speirs
+            #     Words at a Burial
+            #     Grangemouth, 9 October 2026
+            if before and 'meeting' not in art and MEETING_LINE_RE.match(before[-1]):
+                meeting = before.pop().strip(' ,.')
+                if art.get('place'):   # "Word in meeting for ministry, Dundee" / "Dundee, 19th January 2016"
+                    meeting = re.sub(r'(?:,|\s+(?:at|in))\s+' + re.escape(art['place']) + '$', '', meeting)
+                art['meeting'] = re.sub(r'\s+(?:at|in)$', '', meeting)   # "Word in a meeting for ministry in"
+            if before and is_footer_servant(before[-1]):
+                art['servant'] = before.pop()
+        lines += before
     else:
         # no date: a trailing name line is still the servant ...
         if tail and not ATTRIB_RE.match(tail[-1]) and is_servant(tail[-1]):
