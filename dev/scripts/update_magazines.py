@@ -220,8 +220,11 @@ def main():
             print(f'Pushed {b} to origin')
             subprocess.run(['git', 'fetch', '--quiet', 'origin'], cwd=REPO)
         if not a.no_pr:
-            if branch_exists(f'origin/{a.base}') and not ahead_count(f'origin/{a.base}', f'origin/{b}'):
-                print(f'{b} has nothing that is not already on {a.base}; no PR needed.')
+            if branch_exists(f'origin/{a.base}') and (
+                    not ahead_count(f'origin/{a.base}', f'origin/{b}')
+                    or run('git', 'diff', '--quiet', f'origin/{a.base}', f'origin/{b}').returncode == 0):
+                # nothing new, or only merge commits that change no files
+                print(f'{b} has no changes that are not already on {a.base}; no PR needed.')
             else:
                 new = [Path(f).stem for f in git('diff', '--name-only', f'origin/{a.base}...origin/{b}',
                                                  '--', MAG_DIR).splitlines() if f.endswith('.json')]
