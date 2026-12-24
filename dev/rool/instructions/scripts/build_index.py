@@ -186,7 +186,7 @@ def build(base):
 
 def index_md(index, authors):
     out = ["# Ministry Texts — Index", "",
-           "Source: github.com/gtcraig/ministry, dev/text/ministry. Format per README.md:", "",
+           "Source: github.com/goodteaching/ministry, dev/text/ministry. Format per README.md:", "",
            "- `{N}` page numbers · `{#...}` volume title · `$GROUP NAME` article groups (next `| City | Date` line)",
            "- Uppercase lines (>70% upper) are article titles; next line = Scriptures read",
            "- `@` Bible refs · `*italic*` · `~` possessive apostrophe · `` ` `` hymn refs · `¦`/`<sup>` footnotes",
