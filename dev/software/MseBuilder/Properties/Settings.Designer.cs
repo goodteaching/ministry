@@ -26,7 +26,7 @@ namespace FrontBurner.Ministry.MseBuilder.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("server=hercules;user id=bugs;Password=bugs;persist security info=True;database=bu" +
+        [global::System.Configuration.DefaultSettingValueAttribute("server=hercules;user id=bugs;persist security info=True;database=bu" +
             "gs")]
         public string BugzillaConnectionString {
             get {
@@ -38,7 +38,7 @@ namespace FrontBurner.Ministry.MseBuilder.Properties {
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
         [global::System.Configuration.DefaultSettingValueAttribute("Dsn=MySQL;database=goodteaching_org_min;description=MySQL;option=0;port=0;server=" +
-            "wizard;uid=root;pwd=Coyote99")]
+            "wizard;uid=root")]
         public string GoodteachingOrgConnectionString {
             get {
                 return ((string)(this["GoodteachingOrgConnectionString"]));
@@ -48,7 +48,7 @@ namespace FrontBurner.Ministry.MseBuilder.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("server=wizard;user id=goodteaching;Password=psalm45;persist security info=True;da" +
+        [global::System.Configuration.DefaultSettingValueAttribute("server=wizard;user id=goodteaching;persist security info=True;da" +
             "tabase=goodteaching_org_min")]
         public string GoodTeachingConnectionString {
             get {
@@ -70,7 +70,7 @@ namespace FrontBurner.Ministry.MseBuilder.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("server=wizard;user id=gt;password=psalm45;persistsecurityinfo=True;database=goodt" +
+        [global::System.Configuration.DefaultSettingValueAttribute("server=wizard;user id=gt;persistsecurityinfo=True;database=goodt" +
             "eaching_org_min")]
         public string WizardGoodTeachingConnectionString {
             get {
