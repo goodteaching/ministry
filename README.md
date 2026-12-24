@@ -55,7 +55,6 @@ what make the library searchable rather than merely readable.
 | Path | What it holds |
 |---|---|
 | `dev/scripts/` | `build_magazines.py` and `update_magazines.py`, which build the magazine JSON from the calibre library |
-| `dev/goodteaching_org_min.sql.zip` | A dump of the goodteaching.org database |
 | `dev/OSTicket_Scripts.*` | SQL for the site's osTicket help desk (text-mistake tickets) |
 
 ## Installing on a Rool Machine
