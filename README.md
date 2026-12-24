@@ -38,7 +38,7 @@ what make the library searchable rather than merely readable.
 | `dev/software/MseBuilder/` | The C# builder that parses the text files and loads them into the goodteaching.org database. Its parser defines the text format. |
 | `dev/software/goodteaching/` | The goodteaching.org website (PHP) |
 | `dev/software/goodteaching2/` | A second version of the website |
-| `dev/software/BlankMSE_Java/` | A Java version of the ministry search engine |
+| `dev/software/data/` | The scripts that rebuild the goodteaching.org database: schema, master tables including the hymns, and local MseBuilder set-up |
 | `dev/software/Macros/` | Word macros used when preparing the texts |
 | `dev/software/*.sql`, `ErrorTracking.accdb` | Database scripts, and the Access database used for tracking text errors |
 
