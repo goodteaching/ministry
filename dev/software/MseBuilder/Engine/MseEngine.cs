@@ -244,7 +244,7 @@ namespace FrontBurner.Ministry.MseBuilder.Engine
             sqlFile.Delete();
 
             script.WriteLine(String.Format("gunzip {0}", zipFile.Name));
-            script.WriteLine(String.Format("mysql -u goodteaching -ppsalm45 -D goodteaching_org_min < {0}", sqlFile.Name));
+            script.WriteLine(String.Format("mysql --defaults-extra-file=$HOME/.goodteaching.cnf -D goodteaching_org_min < {0}", sqlFile.Name));
             script.WriteLine(String.Format("rm {0}", sqlFile.Name));
             script.Flush();
 

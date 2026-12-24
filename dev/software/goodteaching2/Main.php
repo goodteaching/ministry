@@ -37,8 +37,14 @@ $cfg['Site']['Admin']['Name'] = "Craig McKay";
 
 $cfg['Site']['Db']['Hostname'] = "localhost";
 $cfg['Site']['Db']['Username'] = "goodteaching";
-$cfg['Site']['Db']['Password'] = "psalm45";
+$cfg['Site']['Db']['Password'] = "";
 $cfg['Site']['Db']['Database'] = "goodteaching_org_min";
+
+// Database logins live in config.local.php, which is never committed.
+// Copy config.local.example.php to config.local.php and fill it in.
+if (is_file(dirname(__FILE__).'/config.local.php')) {
+  include dirname(__FILE__).'/config.local.php';
+}
 
 if (strpos(strtolower($_SERVER['SERVER_NAME']), "localhost") !== FALSE) {
 	/* This works on Mac OS X for /~craig or /~remcclean */
