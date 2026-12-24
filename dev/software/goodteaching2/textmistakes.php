@@ -15,7 +15,7 @@ $title = "Text Mistakes";
 $tabs = "NONE";
 include $root.'tpl/top.php';
 
-$connection = mysql_pconnect('localhost', 'gt_support', 'psalm45')
+$connection = mysql_pconnect('localhost', $cfg['Site']['SupportDb']['Username'], $cfg['Site']['SupportDb']['Password'])
               or die ("Couldn't connect to server.");
 
 $db = mysql_select_db('gt_support', $connection)

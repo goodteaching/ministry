@@ -1,7 +1,8 @@
-#mysql -u goodteaching -ppsalm45 -D goodteaching_org_min <structure.sql 
-#mysql -u goodteaching -ppsalm45 -D goodteaching_org_min <data.common.sql 
-#mysql -u goodteaching -ppsalm45 -D goodteaching_org_min <data.hymn.sql 
-#mysql -u goodteaching -ppsalm45 -D goodteaching_org_min <data.bible.sql 
-#mysql -u goodteaching -ppsalm45 -D goodteaching_org_min <data.ministry.sql 
+# The login is read from ~/.goodteaching.cnf (chmod 600): a [client] section with user= and password=
+#mysql --defaults-extra-file=$HOME/.goodteaching.cnf -D goodteaching_org_min <structure.sql 
+#mysql --defaults-extra-file=$HOME/.goodteaching.cnf -D goodteaching_org_min <data.common.sql 
+#mysql --defaults-extra-file=$HOME/.goodteaching.cnf -D goodteaching_org_min <data.hymn.sql 
+#mysql --defaults-extra-file=$HOME/.goodteaching.cnf -D goodteaching_org_min <data.bible.sql 
+#mysql --defaults-extra-file=$HOME/.goodteaching.cnf -D goodteaching_org_min <data.ministry.sql 
 
-mysql -u goodteaching -ppsalm45 -D goodteaching_org_min <~/Sites/ministry/dev/software/MseBuilder/Data/create_tables.sql
+mysql --defaults-extra-file=$HOME/.goodteaching.cnf -D goodteaching_org_min <~/Sites/ministry/dev/software/MseBuilder/Data/create_tables.sql

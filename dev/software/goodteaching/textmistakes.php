@@ -17,7 +17,7 @@ $root = "./";
 
 include $root.'tpl/top.php';
 
-$connection = mysqli_connect('127.0.0.1', 'gt_support', 'psalm45', 'gt_support')
+$connection = mysqli_connect('127.0.0.1', $cfg['Site']['SupportDb']['Username'], $cfg['Site']['SupportDb']['Password'], 'gt_support')
               or die ("Couldn't connect to server.");
 
 ?>
