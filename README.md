@@ -63,7 +63,7 @@ what make the library searchable rather than merely readable.
 One prompt, from a machine that has none of these files:
 
 > Build the Good Teaching library from
-> `https://raw.githubusercontent.com/craigmckay/ministry/main/dev/rool/instructions/GoodTeaching.md`
+> `https://raw.githubusercontent.com/goodteaching/ministry/main/dev/rool/instructions/GoodTeaching.md`
 
 The machine fetches `GoodTeaching.md`, which fetches `scripts/refresh.py`, which
 installs the four data folders — `ministry/`, `magazines/`, `bible/`, `hymns/` —
