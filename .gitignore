@@ -226,3 +226,4 @@ dev/software/goodteaching/error_log
 
 # Database logins for the website (never commit)
 config.local.php
+MseBuilder.local.config

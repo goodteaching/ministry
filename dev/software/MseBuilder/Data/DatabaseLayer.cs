@@ -34,6 +34,7 @@
  * * * * * * * * * * * * * * * * * * * * * * * */
 
 using System;
+using System.Configuration;
 using System.Data;
 using System.Windows.Forms;
 
@@ -113,8 +114,8 @@ namespace FrontBurner.Ministry.MseBuilder.Data
     {
       string DataSource = "localhost";
       string Database = "goodteaching_org_min";
-      string UserID = "goodteaching";
-      string Password = "psalm45";
+      string UserID = ConfigurationManager.AppSettings["DbUser"];
+      string Password = ConfigurationManager.AppSettings["DbPassword"];
 
       string MyConString = "Data Source=" + DataSource +
           ";Database=" + Database +
