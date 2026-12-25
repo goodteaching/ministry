@@ -5,8 +5,7 @@
   python3 build_index.py --check         # report what would change; write nothing
   python3 build_index.py --dir PATH      # a ministry folder other than ../../../text/ministry
 
-Reads every <writer>/<file>.txt one level below the ministry folder (so
-dm/symbols/notes.txt is not indexed), plus two small data files that live
+Reads every <writer>/<file>.txt one level below the ministry folder, plus two small data files that live
 beside the texts:
 
   authors.json        writer folder -> name (the Index.md headings and the
